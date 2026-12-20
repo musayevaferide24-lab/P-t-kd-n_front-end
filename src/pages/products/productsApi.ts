@@ -12,7 +12,7 @@ interface Product {
 }
 
 const baseQuery = fetchBaseQuery({
-  baseUrl: "http://localhost:5000/api",
+  baseUrl: import.meta.env.VITE_API_URL || "http://localhost:5000/api",
   credentials: "include",
 });
 
@@ -38,7 +38,7 @@ export const productApi = createApi({
 
     getProductById: builder.query<Product, number>({
       query: (id) => `/products/${id}`,
-      providesTags: (result, error, id) => [{ type: "Products", id }],
+      providesTags: (_result, _error, id) => [{ type: "Products", id }],
     }),
 
     createProduct: builder.mutation<Product, Omit<Product, "id">>({

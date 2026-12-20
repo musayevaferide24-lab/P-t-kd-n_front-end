@@ -18,7 +18,7 @@ function AdminHome() {
   const [title, setTitle] = useState("");
   const [subtitle, setSubtitle] = useState("");
   const [description, setDescription] = useState("");
-  const [image, setImage] = useState("");
+  const [image] = useState("");
 
   const { data: categories } = useGetCategoriesQuery();
 

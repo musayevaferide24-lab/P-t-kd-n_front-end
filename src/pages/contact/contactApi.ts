@@ -19,7 +19,7 @@ export interface ContactMessage {
 }
 
 const baseQuery = fetchBaseQuery({
-  baseUrl: "http://localhost:5000/api",
+  baseUrl: import.meta.env.VITE_API_URL || "http://localhost:5000/api",
   credentials: "include",
 });
 
@@ -74,7 +74,7 @@ export const contactApi = createApi({
         url: `/contact/messages/${id}`,
         method: "DELETE",
       }),
-      invalidatesTags: (result, error, id) => [
+      invalidatesTags: (_result, _error, id) => [
         { type: "Messages", id },
         { type: "Messages", id: "List" },
       ],

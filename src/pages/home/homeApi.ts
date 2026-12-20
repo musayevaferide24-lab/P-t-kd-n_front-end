@@ -17,7 +17,9 @@ export interface Category {
 }
 
 const baseQuery = fetchBaseQuery({
-  baseUrl: "http://localhost:5000",
+  baseUrl: (
+    import.meta.env.VITE_API_URL || "http://localhost:5000/api"
+  ).replace(/\/api$/, ""),
   credentials: "include",
 });
 
@@ -78,7 +80,7 @@ export const homeApi = createApi({
         body: updatedCategory,
       }),
 
-      invalidatesTags: (result, error, { id }) => [
+      invalidatesTags: (_result, _error, { id }) => [
         { type: "Categories", id },
         { type: "Categories", id: "List" },
       ],
@@ -90,7 +92,7 @@ export const homeApi = createApi({
         method: "DELETE",
       }),
 
-      invalidatesTags: (result, error, id) => [
+      invalidatesTags: (_result, _error, id) => [
         { type: "Categories", id },
         { type: "Categories", id: "List" },
       ],

@@ -8,7 +8,7 @@ export interface Benefit {
 }
 
 const baseQuery = fetchBaseQuery({
-  baseUrl: "http://localhost:5000/api",
+  baseUrl: import.meta.env.VITE_API_URL || "http://localhost:5000/api",
   credentials: "include",
 });
 
@@ -50,7 +50,7 @@ export const benefitsApi = createApi({
         method: "PUT",
         body: updatedBenefit,
       }),
-      invalidatesTags: (result, error, { id }) => [
+      invalidatesTags: (_result, _error, { id }) => [
         { type: "Benefits", id },
         { type: "Benefits", id: "List" },
       ],
@@ -61,7 +61,7 @@ export const benefitsApi = createApi({
         url: `/benefits/${id}`,
         method: "DELETE",
       }),
-      invalidatesTags: (result, error, id) => [
+      invalidatesTags: (_result, _error, id) => [
         { type: "Benefits", id },
         { type: "Benefits", id: "List" },
       ],
