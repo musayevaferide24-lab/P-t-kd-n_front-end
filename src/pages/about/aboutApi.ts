@@ -11,7 +11,7 @@ interface AboutItem {
 }
 
 const baseQuery = fetchBaseQuery({
-  baseUrl: "http://localhost:5000/api",
+  baseUrl: import.meta.env.VITE_API_URL || "http://localhost:5000/api",
   credentials: "include",
 });
 
@@ -53,7 +53,7 @@ export const aboutApi = createApi({
         method: "PUT",
         body: updatedAbout,
       }),
-      invalidatesTags: (result, error, { id }) => [
+      invalidatesTags: (_result, _error, { id }) => [
         { type: "About", id },
         { type: "About", id: "List" },
       ],
@@ -64,7 +64,7 @@ export const aboutApi = createApi({
         url: `/about/${id}`,
         method: "DELETE",
       }),
-      invalidatesTags: (result, error, id) => [
+      invalidatesTags: (_result, _error, id) => [
         { type: "About", id },
         { type: "About", id: "List" },
       ],
